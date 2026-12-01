@@ -73,12 +73,18 @@ describe("parseWeighInForm", () => {
 });
 
 describe("parseCalorieForm", () => {
-  it("accepts whole numbers from 0 to 10,000", () => {
-    expect(parseCalorieForm({ date: "2026-11-17", calories: "0" }, limits)).toEqual({
+  it("accepts whole numbers from 1 to 10,000", () => {
+    expect(parseCalorieForm({ date: "2026-11-17", calories: "1" }, limits)).toEqual({
       ok: true,
-      value: { date: "2026-11-17", calories: 0 },
+      value: { date: "2026-11-17", calories: 1 },
     });
     expect(parseCalorieForm({ date: "2026-11-17", calories: "10000" }, limits).ok).toBe(true);
+  });
+
+  it("rejects zero calories", () => {
+    for (const calories of ["0", "00", " 0 "]) {
+      expect(errors(parseCalorieForm({ date: "2026-11-17", calories }, limits)).calories).toMatch(/more than 0/);
+    }
   });
 
   it("rejects too many, fractional, negative, and non-numeric calories", () => {

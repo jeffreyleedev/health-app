@@ -11,11 +11,12 @@ import { useActionState, useState, useTransition } from "react";
 import { deleteEntry, editCalorieEntry, editWeighIn, undoDelete } from "@/app/log/actions";
 import { initialEditFormState, type DeletedEntry, type EditFormState } from "@/app/log/form-state";
 import { formatDate } from "@/lib/dates";
+import { MIN_CALORIES } from "@/lib/entry-validation";
 import { displayWeight, type UnitSystem } from "@/lib/units";
 import { useLocalToday } from "./use-local-today";
 
 type Kind = "weighIn" | "calories";
-type ValueField = { name: string; label: string; value: string; step: string };
+type ValueField = { name: string; label: string; value: string; step: string; min: string };
 
 const inputClass = "rounded border border-line px-2 py-1";
 const smallButton = "rounded border border-line px-2 py-1 text-sm";
@@ -47,6 +48,7 @@ export function RecentWeighIns(props: {
         label: `Weight (${unitSystem === "metric" ? "kg" : "lb"})`,
         value: displayWeight(w.weightKg, unitSystem).value.toFixed(1),
         step: "any",
+        min: "0",
       })}
       describeDeleted={(entry) => (entry.kind === "weighIn" ? showWeight(entry.weightKg, unitSystem) : "")}
     />
@@ -66,7 +68,13 @@ export function RecentCalories(props: {
       birthdate={props.birthdate}
       editAction={editCalorieEntry}
       show={(c) => `${showCalories(c.calories)} cal`}
-      editField={(c) => ({ name: "calories", label: "Calories", value: String(c.calories), step: "1" })}
+      editField={(c) => ({
+        name: "calories",
+        label: "Calories",
+        value: String(c.calories),
+        step: "1",
+        min: String(MIN_CALORIES),
+      })}
       describeDeleted={(entry) => (entry.kind === "calories" ? `${showCalories(entry.calories)} calories` : "")}
     />
   );
@@ -251,7 +259,7 @@ function EditRow({ action, id, date, birthdate, valueField, onDone }: EditRowPro
               type="number"
               inputMode="decimal"
               step={valueField.step}
-              min="0"
+              min={valueField.min}
               required
               value={valueText}
               onChange={(e) => setValueText(e.target.value)}

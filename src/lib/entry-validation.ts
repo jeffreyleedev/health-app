@@ -13,6 +13,7 @@ import { KG_PER_LB, weightInputToKg, type UnitSystem } from "./units";
 
 export const MIN_WEIGHT_KG = 25;
 export const MAX_WEIGHT_KG = 400;
+export const MIN_CALORIES = 1;
 export const MAX_CALORIES = 10_000;
 
 // The kg limits in pounds, rounded inward so every number shown is actually accepted.
@@ -118,6 +119,7 @@ export function parseCalorieForm(
   // Digits only: rejects "", "-5", "1.5", "1e3".
   const calories = /^\d+$/.test(raw) ? Number(raw) : null;
   if (calories === null) errors.calories = "Enter calories as a whole number.";
+  else if (calories < MIN_CALORIES) errors.calories = "Calories must be more than 0.";
   else if (calories > MAX_CALORIES)
     errors.calories = `Calories must be ${MAX_CALORIES.toLocaleString("en-US")} or less per entry.`;
 
