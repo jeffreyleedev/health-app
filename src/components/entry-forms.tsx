@@ -12,7 +12,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { logCalories, logWeighIn } from "@/app/log/actions";
 import { initialEntryFormState, type EntryFormState } from "@/app/log/form-state";
-import { MAX_CALORIES } from "@/lib/entry-validation";
+import { MAX_CALORIES, MIN_CALORIES } from "@/lib/entry-validation";
 import type { UnitSystem } from "@/lib/units";
 import { useLocalToday } from "./use-local-today";
 
@@ -128,7 +128,7 @@ export function CalorieForm({ birthdate }: { birthdate: string }) {
             type="number"
             inputMode="numeric"
             step="1"
-            min="0"
+            min={MIN_CALORIES}
             max={MAX_CALORIES}
             required
             defaultValue={state.values?.calories ?? ""}
