@@ -54,6 +54,7 @@ In the Supabase dashboard, open **SQL Editor** and run each file in
 1. `0001_initial_schema.sql`: tables, constraints, and Row Level Security
 2. `0002_grant_server_access.sql`: table access for the server's key only
 3. `0003_display_name.sql`: optional display name on profiles
+4. `0004_calories_positive.sql`: calorie entries must be at least 1
 
 Then, under **Authentication → URL Configuration**:
 

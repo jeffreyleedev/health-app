@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { MIN_CALORIES } from "./entry-validation";
 import { ACTIVITY_LEVELS } from "./formulas";
 
 const migrationsDir = join(__dirname, "../../supabase/migrations");
@@ -39,6 +40,14 @@ describe("schema matches the code", () => {
 
   it("unit system", () => {
     expect(allowedValues("unit_system")).toEqual(["metric", "imperial"]);
+  });
+
+  it("minimum calories (the latest calories check wins)", () => {
+    const checks = allMigrations.flatMap((m) => [...m.sql.matchAll(/check \(calories (>=?) (\d+)\)/g)]);
+    const latest = checks.at(-1);
+    if (!latest) throw new Error("No CHECK constraint found for calories");
+    const min = Number(latest[2]) + (latest[1] === ">" ? 1 : 0);
+    expect(min).toBe(MIN_CALORIES);
   });
 });
 
