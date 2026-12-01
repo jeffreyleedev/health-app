@@ -172,7 +172,7 @@ redirect). Flows that send email (sign-up, password reset) aren't tested.
 - **CI** runs them as the **E2E Tests** check, with the keys and
   `E2E_EMAIL_BASE` stored as GitHub Secrets.
 - Supabase allows about 30 sign-ins per 5 minutes per IP address and a run
-  uses 9, so running the suite more than ~3 times in 5 minutes locally fails
+  uses 10, so running the suite more than ~3 times in 5 minutes locally fails
   until the limit resets.
 
 ## Notes

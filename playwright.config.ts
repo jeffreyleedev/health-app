@@ -10,7 +10,7 @@
  * its own +test account and deletes it afterwards (e2e/fixtures.ts).
  *
  * Supabase allows about 30 sign-ins per 5 minutes from one IP address, and a
- * run uses 9. Running the suite more than ~3 times in 5 minutes from one
+ * run uses 10. Running the suite more than ~3 times in 5 minutes from one
  * machine (or using --repeat-each) fails with "Email or password is
  * incorrect." until the limit resets.
  */
